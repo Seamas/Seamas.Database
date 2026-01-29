@@ -6,7 +6,7 @@ public interface ITransactionManager
 
     bool HasActiveTransaction();
 
-    ITransaction? GetCurrentTransaction();
+    ITransaction? GetTransaction();
 
-    ITransaction? RemoveCurrentTransaction();
+    void RemoveCurrentTransaction();
 }

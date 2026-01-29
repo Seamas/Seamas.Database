@@ -13,13 +13,11 @@ public class Tests
     public void Setup()
     {
         var connectionString = File.ReadAllText("./connectionString.txt");
-        var connection = new NpgsqlConnection(connectionString);
-        connection.Open();
-
+        
+        var dbContext = new DbContext(() => new NpgsqlConnection(connectionString));
         var generator = new ProxyGenerator();
-        var transactionManager = new AdoTransactionManager(connection);
-        var asyncInterceptor = new TransactionAsyncInterceptor(transactionManager);
-        var aService = new AService(connection);
+        var asyncInterceptor = new TransactionAsyncInterceptor(dbContext);
+        var aService = new AService(dbContext);
 
         service = generator.CreateInterfaceProxyWithTarget<IAService>(aService, asyncInterceptor);
     }
@@ -27,6 +25,7 @@ public class Tests
     [Test]
     public async Task Test1()
     {
+        
         var a1 = new A
         {
             Name = "1"
@@ -50,13 +49,18 @@ public class Tests
             Name = "5"
         };
 
-        service.Add(a1);
-        await service.AddAsync(a4);
-        await service.AddRangeAsync([a5, a3]);
+        try
+        {
+            service.Add(a1);
+            await service.AddAsync(a4);
+            await service.AddRangeAsync([a5, a3]);
 
-        // service.AddRange([a2, a3]);
-        
-        service.DeleteAll();
+            service.AddRange([a2, a3]);
+        }
+        finally
+        {
+            service.DeleteAll();
+        }
         Assert.Pass();
     }
 }

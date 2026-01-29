@@ -52,7 +52,7 @@ public class TransactionAsyncInterceptor(ITransactionManager transactionManager)
         var hasActiveTransaction = transactionManager.HasActiveTransaction();
         if (hasActiveTransaction)
         {
-            return (transactionManager.GetCurrentTransaction()!, false);
+            return (transactionManager.GetTransaction()!, false);
         }
 
         return (transactionManager.BeginTransaction(), true);

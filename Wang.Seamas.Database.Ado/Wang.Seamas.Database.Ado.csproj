@@ -8,7 +8,7 @@
 
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <packageId>Seamas.Wang.Database.Ado</packageId>
-        <Version>0.1</Version>
+        <Version>0.2.0</Version>
         <Authors>Seamas Wang</Authors>
         <Description>Attributes and Interfaces for database operations</Description>
         <PackageProjectUrl>https://github.com/Seamas/Seamas.Database</PackageProjectUrl>

@@ -7,23 +7,23 @@ namespace Wang.Seamas.Database.Aop.BaseManager;
 public abstract class AbstractTransactionManager : ITransactionManager
 {
 
-    private ITransaction? _current; 
+    protected ITransaction? Current; 
     
     public ITransaction BeginTransaction()
     {
         if (HasActiveTransaction())
         {
-            return _current!;
+            return Current!;
         }
-        _current = CreateTransaction();
-        return _current;
+        Current = CreateTransaction();
+        return Current;
     }
     
     protected abstract ITransaction CreateTransaction();
 
-    public bool HasActiveTransaction() => _current != null;
+    public bool HasActiveTransaction() => Current != null;
 
-    public ITransaction? GetCurrentTransaction() => _current;
+    public ITransaction? GetTransaction() => Current;
 
-    public ITransaction? RemoveCurrentTransaction() => _current = null;
+    public void RemoveCurrentTransaction() => Current = null;
 }

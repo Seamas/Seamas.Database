@@ -17,6 +17,7 @@ public class AdoTransaction(IDbTransaction dbTransaction) : ITransaction
         {
             dbTransaction.Rollback();
         }
+        dbTransaction.Dispose();
         _disposed = true;
     }
 
