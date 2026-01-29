@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <LangVersion>13.0</LangVersion>
+
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <packageId>Seamas.Wang.Database.Ado</packageId>
+        <Version>0.1</Version>
+        <Authors>Seamas Wang</Authors>
+        <Description>Attributes and Interfaces for database operations</Description>
+        <PackageProjectUrl>https://github.com/Seamas/Seamas.Database</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/Seamas/Seamas.Database</RepositoryUrl>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Wang.Seamas.Database\Wang.Seamas.Database.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
+    </ItemGroup>
+
+</Project>
