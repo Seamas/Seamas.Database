@@ -10,7 +10,7 @@
         <packageId>Seamas.Wang.Database.Aop</packageId>
         <Version>0.2.0</Version>
         <Authors>Seamas Wang</Authors>
-        <Description>Attributes and Interfaces for database operations</Description>
+        <Description>implements Wang.Seamas.Database for aop interceptor</Description>
         <PackageProjectUrl>https://github.com/Seamas/Seamas.Database</PackageProjectUrl>
         <RepositoryUrl>https://github.com/Seamas/Seamas.Database</RepositoryUrl>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -23,6 +23,7 @@
     <ItemGroup>
       <PackageReference Include="Castle.Core" Version="5.2.1" />
       <PackageReference Include="Castle.Core.AsyncInterceptor" Version="2.1.0" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
     </ItemGroup>
 
 </Project>
