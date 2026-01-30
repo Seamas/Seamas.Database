@@ -7,7 +7,7 @@
         <LangVersion>13.0</LangVersion>
 
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <packageId>Seamas.Wang.Database.SqlSugar</packageId>
+        <packageId>Wang.Seamas.Database.SqlSugar</packageId>
         <Version>0.2.0</Version>
         <Authors>Seamas Wang</Authors>
         <Description>implements Wang.Seamas.Database for sqlsugar</Description>

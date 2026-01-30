@@ -7,7 +7,7 @@
         <LangVersion>13.0</LangVersion>
         
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <packageId>Seamas.Wang.Database</packageId>
+        <packageId>Wang.Seamas.Database</packageId>
         <Version>0.2.0</Version>
         <Authors>Seamas Wang</Authors>
         <Description>Attributes and Interfaces for database operations</Description>
